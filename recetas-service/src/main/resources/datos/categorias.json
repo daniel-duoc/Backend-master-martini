@@ -1,0 +1,34 @@
+[
+    {
+        "nombre":  "Chocolatería",
+        "codigo":  "chocolateria"
+    },
+    {
+        "nombre":  "Pastelería",
+        "codigo":  "pasteleria"
+    },
+    {
+        "nombre":  "Heladería",
+        "codigo":  "heladeria"
+    },
+    {
+        "nombre":  "Bollería",
+        "codigo":  "bolleria"
+    },
+    {
+        "nombre":  "Masas de hoja",
+        "codigo":  "masas-de-hoja"
+    },
+    {
+        "nombre":  "Galletas",
+        "codigo":  "galletas"
+    },
+    {
+        "nombre":  "Empanadas",
+        "codigo":  "empanadas"
+    },
+    {
+        "nombre":  "Horneo",
+        "codigo":  "horneo"
+    }
+]
