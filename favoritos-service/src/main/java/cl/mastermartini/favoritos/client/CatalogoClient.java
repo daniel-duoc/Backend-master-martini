@@ -1,0 +1,8 @@
+package cl.mastermartini.favoritos.client;
+import cl.mastermartini.favoritos.model.TipoContenido; import org.springframework.beans.factory.annotation.Value; import org.springframework.stereotype.Component; import org.springframework.web.client.*; import org.springframework.http.*; import org.springframework.http.client.SimpleClientHttpRequestFactory; import org.springframework.web.server.ResponseStatusException;
+@Component public class CatalogoClient {
+ private final RestClient recetas,cursos;
+ public CatalogoClient(@Value("${recetas.service.url}") String r,@Value("${cursos.service.url}") String c){var f=new SimpleClientHttpRequestFactory();f.setConnectTimeout(3000);f.setReadTimeout(5000);recetas=RestClient.builder().baseUrl(r).requestFactory(f).build();cursos=RestClient.builder().baseUrl(c).requestFactory(f).build();}
+ public record Contenido(String titulo){}
+ public String titulo(TipoContenido t,String id,String authorization){String ruta=switch(t){case RECETA->"/api/recetas/{id}";case VIDEO->"/api/videos/{id}";case CURSO->"/api/cursos/{id}";};try{var c=(t==TipoContenido.CURSO?cursos:recetas).get().uri(ruta,id).header("Authorization",authorization).retrieve().body(java.util.Map.class);if(c==null||!(c.get("titulo") instanceof String titulo)||titulo.isBlank())throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,"Catalogo sin respuesta valida");return titulo;}catch(RestClientResponseException e){throw new ResponseStatusException(e.getStatusCode().value()==404?HttpStatus.NOT_FOUND:HttpStatus.SERVICE_UNAVAILABLE,"Contenido no disponible");}catch(RestClientException e){throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,"Catalogo no disponible");}}
+}
