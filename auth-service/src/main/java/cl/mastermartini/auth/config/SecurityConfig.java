@@ -10,6 +10,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+
 import jakarta.servlet.DispatcherType;
 
 @Configuration
@@ -18,32 +19,42 @@ public class SecurityConfig {
 
     @Bean
     public PasswordEncoder passwordEncoder() {
-
         return new BCryptPasswordEncoder();
     }
 
     @Bean
     public SecurityFilterChain securityFilterChain(
-            HttpSecurity http) throws Exception {
+            HttpSecurity http
+    ) throws Exception {
 
         http
-                // API REST sin sesiones de navegador
+
                 .csrf(csrf -> csrf.disable())
 
-                // No almacenar sesiones en el servidor
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(
-                                SessionCreationPolicy.STATELESS))
+                                SessionCreationPolicy.STATELESS
+                        )
+                )
 
-                // Configurar acceso a los endpoints
                 .authorizeHttpRequests(auth -> auth
 
-                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                        .dispatcherTypeMatchers(
+                                DispatcherType.ERROR
+                        ).permitAll()
 
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/auth/register",
-                                "/api/auth/login"
+                                "/api/auth/login",
+                                "/api/auth/reset"
+                        ).permitAll()
+
+                        // El controlador valida obligatoriamente
+                        // el JWT antes de generar el codigo.
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/api/me/recovery"
                         ).permitAll()
 
                         .requestMatchers(
@@ -54,13 +65,10 @@ public class SecurityConfig {
                         .anyRequest().denyAll()
                 )
 
-                // Desactivar autenticacion por formulario
                 .formLogin(form -> form.disable())
 
-                // Desactivar autenticacion HTTP Basic
                 .httpBasic(basic -> basic.disable());
 
         return http.build();
     }
 }
-

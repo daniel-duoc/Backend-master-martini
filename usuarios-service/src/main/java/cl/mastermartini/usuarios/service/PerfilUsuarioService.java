@@ -1,3 +1,4 @@
+
 package cl.mastermartini.usuarios.service;
 
 import cl.mastermartini.usuarios.dto.ActualizarPerfilRequest;
@@ -29,7 +30,7 @@ public class PerfilUsuarioService {
         this.perfilTransaccional = perfilTransaccional;
     }
 
-    // Crear o recuperar un perfil de usuario
+    // Crear o recuperar un perfil de usuario.
     @Transactional(propagation = Propagation.NOT_SUPPORTED)
     public PerfilResponse crearPerfil(CrearPerfilRequest request) {
 
@@ -39,19 +40,16 @@ public class PerfilUsuarioService {
 
         String nombre = request.nombre().trim();
 
-        // Buscar un perfil con el mismo identificador
         PerfilUsuario existente = repository.findById(request.id())
                 .orElse(null);
 
         if (existente != null) {
-
             return validarPerfilExistente(existente, correo);
         }
 
-        // Verificar que el correo no pertenezca a otro perfil
+        // Verificar que el correo no pertenezca a otro usuario.
         if (repository.existsByCorreo(correo)) {
 
-            // Consultar nuevamente por si hubo una insercion simultanea
             PerfilUsuario recuperado = repository.findById(request.id())
                     .orElse(null);
 
@@ -67,7 +65,6 @@ public class PerfilUsuarioService {
 
         try {
 
-            // Insertar mediante una transaccion independiente
             PerfilUsuario guardado =
                     perfilTransaccional.insertarPerfil(
                             request.id(),
@@ -79,8 +76,6 @@ public class PerfilUsuarioService {
 
         } catch (DataIntegrityViolationException e) {
 
-            // Recuperar el perfil despues de revertir
-            // la transaccion de insercion fallida
             PerfilUsuario recuperado = repository.findById(request.id())
                     .orElse(null);
 
@@ -92,7 +87,6 @@ public class PerfilUsuarioService {
                 );
             }
 
-            // Comprobar si el correo pertenece a otro usuario
             if (repository.existsByCorreo(correo)) {
 
                 throw new ResponseStatusException(
@@ -102,20 +96,17 @@ public class PerfilUsuarioService {
                 );
             }
 
-            // No ocultar otros errores de integridad
             throw e;
         }
     }
 
-    // Validar que el perfil existente corresponda al mismo usuario
+    // Validar que el perfil corresponda al mismo usuario.
     private PerfilResponse validarPerfilExistente(
             PerfilUsuario perfil,
             String correo
     ) {
 
         if (correo.equals(perfil.getCorreo())) {
-
-            // Devolver el perfil sin modificar sus datos
             return convertirResponse(perfil);
         }
 
@@ -125,7 +116,7 @@ public class PerfilUsuarioService {
         );
     }
 
-    // Obtener el perfil mediante el identificador
+    // Obtener el perfil del usuario.
     @Transactional(readOnly = true)
     public PerfilResponse obtenerPerfil(Long usuarioId) {
 
@@ -134,7 +125,7 @@ public class PerfilUsuarioService {
         return convertirResponse(perfil);
     }
 
-    // Actualizar los datos personales y empresariales
+    // Actualizar los datos personales y empresariales.
     @Transactional
     public PerfilResponse actualizarPerfil(
             Long usuarioId,
@@ -143,22 +134,122 @@ public class PerfilUsuarioService {
 
         PerfilUsuario perfil = buscarPerfil(usuarioId);
 
+        // Datos personales.
         perfil.setNombre(request.nombre().trim());
         perfil.setTelefono(request.telefono());
-        perfil.setTipoNegocio(request.tipoNegocio());
         perfil.setIntereses(request.intereses());
         perfil.setFoto(request.foto());
+
+        // Datos empresariales.
+        perfil.setTipoNegocio(request.tipoNegocio());
         perfil.setNombreEmpresa(request.nombreEmpresa());
         perfil.setDireccionEmpresa(request.direccionEmpresa());
         perfil.setCargoEmpresa(request.cargoEmpresa());
         perfil.setDescripcionEmpresa(request.descripcionEmpresa());
 
+        // Nuevos campos empresariales.
+        if (request.rutEmpresa() != null) {
+
+            String rut = request.rutEmpresa().trim();
+
+            if (!rut.isEmpty() && !rutValido(rut)) {
+
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "El RUT de la empresa no es valido"
+                );
+            }
+
+            perfil.setRutEmpresa(rut);
+        }
+
+        if (request.tamanoEmpresa() != null) {
+
+            perfil.setTamanoEmpresa(
+                    request.tamanoEmpresa().trim()
+            );
+        }
+
+        if (request.declaraEmpresa() != null) {
+
+            perfil.setDeclaraEmpresa(
+                    request.declaraEmpresa()
+            );
+        }
+
+        // Limpiar los datos empresariales cuando el
+        // usuario indica expresamente que no tiene empresa.
+        if (Boolean.FALSE.equals(request.declaraEmpresa())) {
+
+            perfil.setNombreEmpresa("");
+            perfil.setDireccionEmpresa("");
+            perfil.setTipoNegocio("");
+            perfil.setCargoEmpresa("");
+            perfil.setDescripcionEmpresa("");
+            perfil.setRutEmpresa("");
+            perfil.setTamanoEmpresa("");
+        }
+
+        // Guardar todos los cambios en la base de datos.
         PerfilUsuario actualizado = repository.save(perfil);
 
         return convertirResponse(actualizado);
     }
 
-    // Metodo auxiliar para buscar un perfil
+    // Validar el digito verificador del RUT chileno.
+    private boolean rutValido(String rut) {
+
+        String limpio = rut
+                .replace(".", "")
+                .replace("-", "")
+                .replace(" ", "")
+                .toUpperCase(Locale.ROOT);
+
+        if (!limpio.matches("[0-9]{7,8}[0-9K]")) {
+            return false;
+        }
+
+        String numero = limpio.substring(
+                0,
+                limpio.length() - 1
+        );
+
+        char digito = limpio.charAt(
+                limpio.length() - 1
+        );
+
+        int suma = 0;
+        int multiplicador = 2;
+
+        for (int i = numero.length() - 1; i >= 0; i--) {
+
+            suma += Character.getNumericValue(
+                    numero.charAt(i)
+            ) * multiplicador;
+
+            multiplicador++;
+
+            if (multiplicador > 7) {
+                multiplicador = 2;
+            }
+        }
+
+        int resultado = 11 - (suma % 11);
+
+        char esperado;
+
+        if (resultado == 11) {
+            esperado = '0';
+        } else if (resultado == 10) {
+            esperado = 'K';
+        } else {
+            esperado = Character.forDigit(resultado, 10);
+        }
+
+        return digito == esperado;
+    }
+
+    // Buscar un perfil por su identificador.
     private PerfilUsuario buscarPerfil(Long usuarioId) {
 
         return repository.findById(usuarioId)
@@ -168,7 +259,7 @@ public class PerfilUsuarioService {
                 ));
     }
 
-    // Convertir la entidad en un DTO de respuesta
+    // Convertir la entidad en una respuesta para Android.
     private PerfilResponse convertirResponse(PerfilUsuario perfil) {
 
         return new PerfilResponse(
@@ -182,7 +273,10 @@ public class PerfilUsuarioService {
                 perfil.getNombreEmpresa(),
                 perfil.getDireccionEmpresa(),
                 perfil.getCargoEmpresa(),
-                perfil.getDescripcionEmpresa()
+                perfil.getDescripcionEmpresa(),
+                perfil.getRutEmpresa(),
+                perfil.getTamanoEmpresa(),
+                perfil.getDeclaraEmpresa()
         );
     }
 }

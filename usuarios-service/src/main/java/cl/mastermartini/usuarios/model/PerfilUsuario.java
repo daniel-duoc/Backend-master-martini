@@ -1,3 +1,4 @@
+
 package cl.mastermartini.usuarios.model;
 
 import jakarta.persistence.*;
@@ -16,7 +17,6 @@ public class PerfilUsuario {
     private String correo;
 
     private String telefono;
-
     private String tipoNegocio;
 
     @Column(length = 1000)
@@ -26,26 +26,33 @@ public class PerfilUsuario {
     private String foto;
 
     private String nombreEmpresa;
-
     private String direccionEmpresa;
-
     private String cargoEmpresa;
 
     @Column(length = 2000)
     private String descripcionEmpresa;
 
-    // Constructor vacío requerido por JPA
+    @Column(name = "rut_empresa", length = 30)
+    private String rutEmpresa;
+
+    @Column(name = "tamano_empresa", length = 80)
+    private String tamanoEmpresa;
+
+    @Column(name = "declara_empresa")
+    private Boolean declaraEmpresa;
+
     public PerfilUsuario() {
     }
 
-    // Constructor para registrar un perfil
-    public PerfilUsuario(Long id, String nombre, String correo) {
+    public PerfilUsuario(
+            Long id,
+            String nombre,
+            String correo
+    ) {
         this.id = id;
         this.nombre = nombre;
         this.correo = correo;
     }
-
-    // Getters y Setters
 
     public Long getId() {
         return id;
@@ -133,5 +140,29 @@ public class PerfilUsuario {
 
     public void setDescripcionEmpresa(String descripcionEmpresa) {
         this.descripcionEmpresa = descripcionEmpresa;
+    }
+
+    public String getRutEmpresa() {
+        return rutEmpresa;
+    }
+
+    public void setRutEmpresa(String rutEmpresa) {
+        this.rutEmpresa = rutEmpresa;
+    }
+
+    public String getTamanoEmpresa() {
+        return tamanoEmpresa;
+    }
+
+    public void setTamanoEmpresa(String tamanoEmpresa) {
+        this.tamanoEmpresa = tamanoEmpresa;
+    }
+
+    public Boolean getDeclaraEmpresa() {
+        return declaraEmpresa;
+    }
+
+    public void setDeclaraEmpresa(Boolean declaraEmpresa) {
+        this.declaraEmpresa = declaraEmpresa;
     }
 }

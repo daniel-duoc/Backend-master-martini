@@ -1,3 +1,4 @@
+
 package cl.mastermartini.usuarios.dto;
 
 import jakarta.validation.constraints.NotBlank;
@@ -31,7 +32,42 @@ public record ActualizarPerfilRequest(
         String cargoEmpresa,
 
         @Size(max = 2000)
-        String descripcionEmpresa
+        String descripcionEmpresa,
+
+        @Size(max = 30)
+        String rutEmpresa,
+
+        @Size(max = 80)
+        String tamanoEmpresa,
+
+        Boolean declaraEmpresa
 
 ) {
+
+        public ActualizarPerfilRequest(
+                String nombre,
+                String telefono,
+                String tipoNegocio,
+                String intereses,
+                String foto,
+                String nombreEmpresa,
+                String direccionEmpresa,
+                String cargoEmpresa,
+                String descripcionEmpresa
+        ) {
+                this(
+                        nombre,
+                        telefono,
+                        tipoNegocio,
+                        intereses,
+                        foto,
+                        nombreEmpresa,
+                        direccionEmpresa,
+                        cargoEmpresa,
+                        descripcionEmpresa,
+                        null,
+                        null,
+                        null
+                );
+        }
 }

@@ -1,130 +1,219 @@
+
 [
     {
-        "id":  "video-VglM0C55oZ0",
-        "titulo":  "Brownies de Chocolate - Paulina Cocina",
-        "categoriaCodigo":  "chocolateria",
-        "nivel":  "BASICO",
-        "youtubeId":  "VglM0C55oZ0",
-        "busquedaVideo":  null
+        "id": "video-VglM0C55oZ0",
+        "titulo": "Brownies de Chocolate - Paulina Cocina",
+        "categoriaCodigo": "chocolateria",
+        "nivel": "BASICO",
+        "youtubeId": "VglM0C55oZ0",
+        "busquedaVideo": null
     },
     {
-        "id":  "video-6PtMszToYSA",
-        "titulo":  "Trufas de Chocolate - Gourmet",
-        "categoriaCodigo":  "chocolateria",
-        "nivel":  "BASICO",
-        "youtubeId":  "6PtMszToYSA",
-        "busquedaVideo":  null
+        "id": "video-6PtMszToYSA",
+        "titulo": "Trufas de Chocolate - Gourmet",
+        "categoriaCodigo": "chocolateria",
+        "nivel": "BASICO",
+        "youtubeId": "6PtMszToYSA",
+        "busquedaVideo": null
     },
     {
-        "id":  "video-TZoKuKAdI0w",
-        "titulo":  "Cheesecake de Frutos Rojos",
-        "categoriaCodigo":  "pasteleria",
-        "nivel":  "INTERMEDIO",
-        "youtubeId":  "TZoKuKAdI0w",
-        "busquedaVideo":  null
+        "id": "video-TZoKuKAdI0w",
+        "titulo": "Cheesecake de Frutos Rojos",
+        "categoriaCodigo": "pasteleria",
+        "nivel": "INTERMEDIO",
+        "youtubeId": "TZoKuKAdI0w",
+        "busquedaVideo": null
     },
     {
-        "id":  "video-X_lTNJIcKt8",
-        "titulo":  "Decoración de Tortas con Crema Chantilly",
-        "categoriaCodigo":  "pasteleria",
-        "nivel":  "INTERMEDIO",
-        "youtubeId":  "X_lTNJIcKt8",
-        "busquedaVideo":  null
+        "id": "video-X_lTNJIcKt8",
+        "titulo": "Decoración de Tortas con Crema Chantilly",
+        "categoriaCodigo": "pasteleria",
+        "nivel": "INTERMEDIO",
+        "youtubeId": "X_lTNJIcKt8",
+        "busquedaVideo": null
     },
     {
-        "id":  "video-9YKjoJxsvVk",
-        "titulo":  "Helado Artesanal de Pistacho",
-        "categoriaCodigo":  "heladeria",
-        "nivel":  "BASICO",
-        "youtubeId":  "9YKjoJxsvVk",
-        "busquedaVideo":  null
+        "id": "video-9YKjoJxsvVk",
+        "titulo": "Helado Artesanal de Pistacho",
+        "categoriaCodigo": "heladeria",
+        "nivel": "BASICO",
+        "youtubeId": "9YKjoJxsvVk",
+        "busquedaVideo": null
     },
     {
-        "id":  "video-Hzd8ZpV2BFc",
-        "titulo":  "Helado Cremoso de Chocolate",
-        "categoriaCodigo":  "heladeria",
-        "nivel":  "BASICO",
-        "youtubeId":  "Hzd8ZpV2BFc",
-        "busquedaVideo":  null
+        "id": "video-Hzd8ZpV2BFc",
+        "titulo": "Helado Cremoso de Chocolate",
+        "categoriaCodigo": "heladeria",
+        "nivel": "BASICO",
+        "youtubeId": "Hzd8ZpV2BFc",
+        "busquedaVideo": null
     },
     {
-        "id":  "video-QSk3nrn1Cio",
-        "titulo":  "Elaboración de Panettone Tradicional",
-        "categoriaCodigo":  "bolleria",
-        "nivel":  "AVANZADO",
-        "youtubeId":  "QSk3nrn1Cio",
-        "busquedaVideo":  null
+        "id": "video-QSk3nrn1Cio",
+        "titulo": "Elaboración de Panettone Tradicional",
+        "categoriaCodigo": "bolleria",
+        "nivel": "AVANZADO",
+        "youtubeId": "QSk3nrn1Cio",
+        "busquedaVideo": null
     },
     {
-        "id":  "video-IRkzLPdvUfY",
-        "titulo":  "Rollos de Canela - Cecilia Tupac",
-        "categoriaCodigo":  "bolleria",
-        "nivel":  "INTERMEDIO",
-        "youtubeId":  "IRkzLPdvUfY",
-        "busquedaVideo":  null
+        "id": "video-IRkzLPdvUfY",
+        "titulo": "Rollos de Canela - Cecilia Tupac",
+        "categoriaCodigo": "bolleria",
+        "nivel": "INTERMEDIO",
+        "youtubeId": "IRkzLPdvUfY",
+        "busquedaVideo": null
     },
     {
-        "id":  "video-PO7ZR-zPBZY",
-        "titulo":  "Palmeritas de Hojaldre",
-        "categoriaCodigo":  "masas-de-hoja",
-        "nivel":  "BASICO",
-        "youtubeId":  "PO7ZR-zPBZY",
-        "busquedaVideo":  null
+        "id": "video-PO7ZR-zPBZY",
+        "titulo": "Palmeritas de Hojaldre",
+        "categoriaCodigo": "masas-de-hoja",
+        "nivel": "BASICO",
+        "youtubeId": "PO7ZR-zPBZY",
+        "busquedaVideo": null
     },
     {
-        "id":  "video-eLk5of6I3sM",
-        "titulo":  "Masa de Hojaldre Casera",
-        "categoriaCodigo":  "masas-de-hoja",
-        "nivel":  "AVANZADO",
-        "youtubeId":  "eLk5of6I3sM",
-        "busquedaVideo":  null
+        "id": "video-eLk5of6I3sM",
+        "titulo": "Masa de Hojaldre Casera",
+        "categoriaCodigo": "masas-de-hoja",
+        "nivel": "AVANZADO",
+        "youtubeId": "eLk5of6I3sM",
+        "busquedaVideo": null
     },
     {
-        "id":  "video-rn9tJAfC2J8",
-        "titulo":  "Galletas con Chips de Chocolate",
-        "categoriaCodigo":  "galletas",
-        "nivel":  "BASICO",
-        "youtubeId":  "rn9tJAfC2J8",
-        "busquedaVideo":  null
+        "id": "video-rn9tJAfC2J8",
+        "titulo": "Galletas con Chips de Chocolate",
+        "categoriaCodigo": "galletas",
+        "nivel": "BASICO",
+        "youtubeId": "rn9tJAfC2J8",
+        "busquedaVideo": null
     },
     {
-        "id":  "video-3LR3puogkiA",
-        "titulo":  "Galletas de Mantequilla",
-        "categoriaCodigo":  "galletas",
-        "nivel":  "BASICO",
-        "youtubeId":  "3LR3puogkiA",
-        "busquedaVideo":  null
+        "id": "video-3LR3puogkiA",
+        "titulo": "Galletas de Mantequilla",
+        "categoriaCodigo": "galletas",
+        "nivel": "BASICO",
+        "youtubeId": "3LR3puogkiA",
+        "busquedaVideo": null
     },
     {
-        "id":  "video-_vff5vplnQo",
-        "titulo":  "Empanadas Chilenas de Pino",
-        "categoriaCodigo":  "empanadas",
-        "nivel":  "INTERMEDIO",
-        "youtubeId":  "_vff5vplnQo",
-        "busquedaVideo":  null
+        "id": "video-_vff5vplnQo",
+        "titulo": "Empanadas Chilenas de Pino",
+        "categoriaCodigo": "empanadas",
+        "nivel": "INTERMEDIO",
+        "youtubeId": "_vff5vplnQo",
+        "busquedaVideo": null
     },
     {
-        "id":  "video-CowXXgEqEg0",
-        "titulo":  "Empanadas de Queso Tradicionales",
-        "categoriaCodigo":  "empanadas",
-        "nivel":  "BASICO",
-        "youtubeId":  "CowXXgEqEg0",
-        "busquedaVideo":  null
+        "id": "video-CowXXgEqEg0",
+        "titulo": "Empanadas de Queso Tradicionales",
+        "categoriaCodigo": "empanadas",
+        "nivel": "BASICO",
+        "youtubeId": "CowXXgEqEg0",
+        "busquedaVideo": null
     },
     {
-        "id":  "video-xJ_GwYzVc7w",
-        "titulo":  "Pan Amasado Chileno",
-        "categoriaCodigo":  "horneo",
-        "nivel":  "BASICO",
-        "youtubeId":  "xJ_GwYzVc7w",
-        "busquedaVideo":  null
+        "id": "video-xJ_GwYzVc7w",
+        "titulo": "Pan Amasado Chileno",
+        "categoriaCodigo": "horneo",
+        "nivel": "BASICO",
+        "youtubeId": "xJ_GwYzVc7w",
+        "busquedaVideo": null
     },
     {
-        "id":  "video-r1j_wpmwSEw",
-        "titulo":  "Focaccia de Romero",
-        "categoriaCodigo":  "horneo",
-        "nivel":  "INTERMEDIO",
-        "youtubeId":  "r1j_wpmwSEw",
-        "busquedaVideo":  null
+        "id": "video-r1j_wpmwSEw",
+        "titulo": "Focaccia de Romero",
+        "categoriaCodigo": "horneo",
+        "nivel": "INTERMEDIO",
+        "youtubeId": "r1j_wpmwSEw",
+        "busquedaVideo": null
+    },
+    {
+        "id": "torta-avellana",
+        "titulo": "Torta de chocolate y avellana",
+        "categoriaCodigo": "chocolateria",
+        "nivel": "BASICO",
+        "youtubeId": "ZwOkabO177M",
+        "busquedaVideo": null
+    },
+    {
+        "id": "crema-delice",
+        "titulo": "Preparación de cremas Delice",
+        "categoriaCodigo": "pasteleria",
+        "nivel": "BASICO",
+        "youtubeId": "1U1twaw6bP0",
+        "busquedaVideo": null
+    },
+    {
+        "id": "gratin-bravo",
+        "titulo": "Gratín de papas",
+        "categoriaCodigo": "food-service",
+        "nivel": "BASICO",
+        "youtubeId": "UJAF5sEBgnA",
+        "busquedaVideo": null
+    },
+    {
+        "id": "chocolate",
+        "titulo": "Ganache de chocolate Ariba",
+        "categoriaCodigo": "chocolateria",
+        "nivel": "BASICO",
+        "youtubeId": "v_WinlHRQt0",
+        "busquedaVideo": null
+    },
+    {
+        "id": "pastel",
+        "titulo": "Decoración con crema vegetal Orasì",
+        "categoriaCodigo": "pasteleria",
+        "nivel": "BASICO",
+        "youtubeId": "3n-h0n7Ttks",
+        "busquedaVideo": null
+    },
+    {
+        "id": "helado",
+        "titulo": "Coberturas para helados con Caravella",
+        "categoriaCodigo": "heladeria",
+        "nivel": "BASICO",
+        "youtubeId": "R2N_oOG0xI8",
+        "busquedaVideo": null
+    },
+    {
+        "id": "bolleria",
+        "titulo": "Preparación de masas de bollería",
+        "categoriaCodigo": "bolleria",
+        "nivel": "BASICO",
+        "youtubeId": null,
+        "busquedaVideo": null
+    },
+    {
+        "id": "hoja",
+        "titulo": "Manejo de masas de hoja",
+        "categoriaCodigo": "masas-de-hoja",
+        "nivel": "BASICO",
+        "youtubeId": null,
+        "busquedaVideo": null
+    },
+    {
+        "id": "galletas",
+        "titulo": "Galletas con chocolate Ariba",
+        "categoriaCodigo": "galletas",
+        "nivel": "BASICO",
+        "youtubeId": null,
+        "busquedaVideo": null
+    },
+    {
+        "id": "empanadas",
+        "titulo": "Preparación de empanadas",
+        "categoriaCodigo": "empanadas",
+        "nivel": "BASICO",
+        "youtubeId": null,
+        "busquedaVideo": null
+    },
+    {
+        "id": "pan",
+        "titulo": "Control de fermentación y horneo",
+        "categoriaCodigo": "horneo",
+        "nivel": "BASICO",
+        "youtubeId": null,
+        "busquedaVideo": null
     }
 ]
