@@ -1,11 +1,14 @@
 [Unit]
 Description=Master Martini %i
 After=network-online.target
+
 [Service]
 User=martini
 EnvironmentFile=/etc/martini/%i.env
 ExecStart=/usr/bin/java -Xmx384m -jar /opt/martini/%i.jar --spring.profiles.active=prod
 Restart=on-failure
+SuccessExitStatus=143
 NoNewPrivileges=true
+
 [Install]
 WantedBy=multi-user.target
